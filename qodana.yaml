@@ -1,0 +1,5 @@
+linter: jetbrains/qodana-jvm-community:2026.1
+projectJDK: "17"
+
+exclude:
+  - name: UnstableApiUsage

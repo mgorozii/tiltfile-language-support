@@ -1,0 +1,318 @@
+<templateSet group="Tilt">
+    <template name="docker_build" value="docker_build(&quot;$IMAGE$&quot;, &quot;$CONTEXT$&quot;)$END$" description="Build a Docker image" toReformat="true" toShortenFQNames="false">
+        <variable name="IMAGE" expression="" defaultValue="&quot;companyname/frontend&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;frontend&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="db" value="docker_build(&quot;$IMAGE$&quot;, &quot;$CONTEXT$&quot;)$END$" description="Build a Docker image" toReformat="true" toShortenFQNames="false">
+        <variable name="IMAGE" expression="" defaultValue="&quot;companyname/frontend&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;frontend&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="docker_build_inline" value="dockerfile = &quot;&quot;&quot;&#10;FROM $BASE_IMAGE$&#10;COPY . $TARGET_DIR$&#10;&quot;&quot;&quot;&#10;docker_build(&quot;$IMAGE$&quot;, &quot;$CONTEXT$&quot;, dockerfile_contents=dockerfile)$END$" description="Build an image with inline Dockerfile" toReformat="true" toShortenFQNames="false">
+        <variable name="BASE_IMAGE" expression="" defaultValue="&quot;nginx:latest&quot;" alwaysStopAt="true"/>
+        <variable name="TARGET_DIR" expression="" defaultValue="&quot;/usr/share/nginx/html&quot;" alwaysStopAt="true"/>
+        <variable name="IMAGE" expression="" defaultValue="&quot;companyname/assets&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;./assets&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="dbi" value="dockerfile = &quot;&quot;&quot;&#10;FROM $BASE_IMAGE$&#10;COPY . $TARGET_DIR$&#10;&quot;&quot;&quot;&#10;docker_build(&quot;$IMAGE$&quot;, &quot;$CONTEXT$&quot;, dockerfile_contents=dockerfile)$END$" description="Build an image with inline Dockerfile" toReformat="true" toShortenFQNames="false">
+        <variable name="BASE_IMAGE" expression="" defaultValue="&quot;nginx:latest&quot;" alwaysStopAt="true"/>
+        <variable name="TARGET_DIR" expression="" defaultValue="&quot;/usr/share/nginx/html&quot;" alwaysStopAt="true"/>
+        <variable name="IMAGE" expression="" defaultValue="&quot;companyname/assets&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;./assets&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_yaml" value="k8s_yaml('$PATH$')$END$" description="Apply K8s YAML" toReformat="true" toShortenFQNames="false">
+        <variable name="PATH" expression="" defaultValue="&quot;app.yaml&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="ky" value="k8s_yaml('$PATH$')$END$" description="Apply K8s YAML" toReformat="true" toShortenFQNames="false">
+        <variable name="PATH" expression="" defaultValue="&quot;app.yaml&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_kustomize" value="k8s_yaml(kustomize('$DIR$'))$END$" description="Apply K8s Kustomize templates" toReformat="true" toShortenFQNames="false">
+        <variable name="DIR" expression="" defaultValue="&quot;kustomize_dir&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kk" value="k8s_yaml(kustomize('$DIR$'))$END$" description="Apply K8s Kustomize templates" toReformat="true" toShortenFQNames="false">
+        <variable name="DIR" expression="" defaultValue="&quot;kustomize_dir&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_helm" value="k8s_yaml(helm('$DIR$'))$END$" description="Apply K8s Helm templates" toReformat="true" toShortenFQNames="false">
+        <variable name="DIR" expression="" defaultValue="&quot;chart_dir&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kh" value="k8s_yaml(helm('$DIR$'))$END$" description="Apply K8s Helm templates" toReformat="true" toShortenFQNames="false">
+        <variable name="DIR" expression="" defaultValue="&quot;chart_dir&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_yaml_cmd" value="$VAR$ = local('$CMD$')&#10;k8s_yaml($VAR$)$END$" description="Apply output from custom command" toReformat="true" toShortenFQNames="false">
+        <variable name="VAR" expression="" defaultValue="&quot;text&quot;" alwaysStopAt="true"/>
+        <variable name="CMD" expression="" defaultValue="&quot;./foo.py&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_port_forward" value="k8s_resource(&#10;  workload='$WORKLOAD$',&#10;  port_forwards=$PORT$&#10;)$END$" description="Create a port-forward to a container" toReformat="true" toShortenFQNames="false">
+        <variable name="WORKLOAD" expression="" defaultValue="&quot;frontend&quot;" alwaysStopAt="true"/>
+        <variable name="PORT" expression="" defaultValue="&quot;9000&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kpf" value="k8s_resource(&#10;  workload='$WORKLOAD$',&#10;  port_forwards=$PORT$&#10;)$END$" description="Create a port-forward to a container" toReformat="true" toShortenFQNames="false">
+        <variable name="WORKLOAD" expression="" defaultValue="&quot;frontend&quot;" alwaysStopAt="true"/>
+        <variable name="PORT" expression="" defaultValue="&quot;9000&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_resource" value="k8s_resource(&#10;  workload='$WORKLOAD$',&#10;  objects=['$OBJECT_1$', '$OBJECT_2$']&#10;)$END$" description="Configure a K8s resource" toReformat="true" toShortenFQNames="false">
+        <variable name="WORKLOAD" expression="" defaultValue="&quot;frontend&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_1" expression="" defaultValue="&quot;frontend:secret&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_2" expression="" defaultValue="&quot;frontend:volume&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kr" value="k8s_resource(&#10;  workload='$WORKLOAD$',&#10;  objects=['$OBJECT_1$', '$OBJECT_2$']&#10;)$END$" description="Configure a K8s resource" toReformat="true" toShortenFQNames="false">
+        <variable name="WORKLOAD" expression="" defaultValue="&quot;frontend&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_1" expression="" defaultValue="&quot;frontend:secret&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_2" expression="" defaultValue="&quot;frontend:volume&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_resource_group" value="k8s_resource(&#10;  objects=['$OBJECT_1$', '$OBJECT_2$', '$OBJECT_3$'],&#10;  new_name='$NAME$',&#10;)&#10;k8s_resource('$RESOURCE$', resource_deps=['$NAME$'])$END$" description="Create a K8s resource from existing objects" toReformat="true" toShortenFQNames="false">
+        <variable name="OBJECT_1" expression="" defaultValue="&quot;my-ns:namespace&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_2" expression="" defaultValue="&quot;kafka:crd&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_3" expression="" defaultValue="&quot;some-ingress:ingress&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;cluster-setup&quot;" alwaysStopAt="true"/>
+        <variable name="RESOURCE" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kg" value="k8s_resource(&#10;  objects=['$OBJECT_1$', '$OBJECT_2$', '$OBJECT_3$'],&#10;  new_name='$NAME$',&#10;)&#10;k8s_resource('$RESOURCE$', resource_deps=['$NAME$'])$END$" description="Create a K8s resource from existing objects" toReformat="true" toShortenFQNames="false">
+        <variable name="OBJECT_1" expression="" defaultValue="&quot;my-ns:namespace&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_2" expression="" defaultValue="&quot;kafka:crd&quot;" alwaysStopAt="true"/>
+        <variable name="OBJECT_3" expression="" defaultValue="&quot;some-ingress:ingress&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;cluster-setup&quot;" alwaysStopAt="true"/>
+        <variable name="RESOURCE" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_deployment" value="load('ext://deployment', 'deployment_create')&#10;deployment_create(&#10;  '$NAME$',&#10;  ports='$PORT$',&#10;  readiness_probe={'exec': {'command': ['$CHECK_CMD$', '$CHECK_ARG$']}}&#10;)$END$" description="Create a K8s deployment" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;redis&quot;" alwaysStopAt="true"/>
+        <variable name="PORT" expression="" defaultValue="&quot;6379&quot;" alwaysStopAt="true"/>
+        <variable name="CHECK_CMD" expression="" defaultValue="&quot;redis-cli&quot;" alwaysStopAt="true"/>
+        <variable name="CHECK_ARG" expression="" defaultValue="&quot;ping&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kd" value="load('ext://deployment', 'deployment_create')&#10;deployment_create(&#10;  '$NAME$',&#10;  ports='$PORT$',&#10;  readiness_probe={'exec': {'command': ['$CHECK_CMD$', '$CHECK_ARG$']}}&#10;)$END$" description="Create a K8s deployment" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;redis&quot;" alwaysStopAt="true"/>
+        <variable name="PORT" expression="" defaultValue="&quot;6379&quot;" alwaysStopAt="true"/>
+        <variable name="CHECK_CMD" expression="" defaultValue="&quot;redis-cli&quot;" alwaysStopAt="true"/>
+        <variable name="CHECK_ARG" expression="" defaultValue="&quot;ping&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_secret" value="load('ext://secret', 'secret_create_generic', 'secret_from_dict')&#10;secret_create_generic('$NAME$', from_file='$KEY$=$FILE$')$END$" description="Create a K8s secret" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;pgpass&quot;" alwaysStopAt="true"/>
+        <variable name="KEY" expression="" defaultValue="&quot;.pgpass&quot;" alwaysStopAt="true"/>
+        <variable name="FILE" expression="" defaultValue="&quot;./.pgpass&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="ks" value="load('ext://secret', 'secret_create_generic', 'secret_from_dict')&#10;secret_create_generic('$NAME$', from_file='$KEY$=$FILE$')$END$" description="Create a K8s secret" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;pgpass&quot;" alwaysStopAt="true"/>
+        <variable name="KEY" expression="" defaultValue="&quot;.pgpass&quot;" alwaysStopAt="true"/>
+        <variable name="FILE" expression="" defaultValue="&quot;./.pgpass&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_configmap" value="load('ext://configmap', 'configmap_create', 'configmap_from_dict')&#10;configmap_create('$NAME$', from_file=['$KEY$=$FILE$'])$END$" description="Create a K8s configmap" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;grafana-config&quot;" alwaysStopAt="true"/>
+        <variable name="KEY" expression="" defaultValue="&quot;grafana.ini&quot;" alwaysStopAt="true"/>
+        <variable name="FILE" expression="" defaultValue="&quot;./grafana.ini&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kcm" value="load('ext://configmap', 'configmap_create', 'configmap_from_dict')&#10;configmap_create('$NAME$', from_file=['$KEY$=$FILE$'])$END$" description="Create a K8s configmap" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;grafana-config&quot;" alwaysStopAt="true"/>
+        <variable name="KEY" expression="" defaultValue="&quot;grafana.ini&quot;" alwaysStopAt="true"/>
+        <variable name="FILE" expression="" defaultValue="&quot;./grafana.ini&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="docker_compose" value="docker_compose('$FILE$')$END$" description="Build and deploy with Docker Compose" toReformat="true" toShortenFQNames="false">
+        <variable name="FILE" expression="" defaultValue="&quot;./docker-compose.yml&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="dc" value="docker_compose('$FILE$')$END$" description="Build and deploy with Docker Compose" toReformat="true" toShortenFQNames="false">
+        <variable name="FILE" expression="" defaultValue="&quot;./docker-compose.yml&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="docker_compose_overrides" value="services = {'$SERVICE$': {'environment': {'$ENV_KEY$': '$ENV_VALUE$'}}}&#10;docker_compose(['$FILE$', encode_yaml({'services': services})])$END$" description="Deploy Docker Compose services with overrides" toReformat="true" toShortenFQNames="false">
+        <variable name="SERVICE" expression="" defaultValue="&quot;app&quot;" alwaysStopAt="true"/>
+        <variable name="ENV_KEY" expression="" defaultValue="&quot;DEBUG&quot;" alwaysStopAt="true"/>
+        <variable name="ENV_VALUE" expression="" defaultValue="&quot;true&quot;" alwaysStopAt="true"/>
+        <variable name="FILE" expression="" defaultValue="&quot;docker-compose.yml&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="dco" value="services = {'$SERVICE$': {'environment': {'$ENV_KEY$': '$ENV_VALUE$'}}}&#10;docker_compose(['$FILE$', encode_yaml({'services': services})])$END$" description="Deploy Docker Compose services with overrides" toReformat="true" toShortenFQNames="false">
+        <variable name="SERVICE" expression="" defaultValue="&quot;app&quot;" alwaysStopAt="true"/>
+        <variable name="ENV_KEY" expression="" defaultValue="&quot;DEBUG&quot;" alwaysStopAt="true"/>
+        <variable name="ENV_VALUE" expression="" defaultValue="&quot;true&quot;" alwaysStopAt="true"/>
+        <variable name="FILE" expression="" defaultValue="&quot;docker-compose.yml&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="local_yarn" value="local_resource('$NAME$', cmd='yarn install', deps=['package.json', 'yarn.lock'])$END$" description="Run a local Yarn command" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;yarn&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="ly" value="local_resource('$NAME$', cmd='yarn install', deps=['package.json', 'yarn.lock'])$END$" description="Run a local Yarn command" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;yarn&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="local_go_server" value="local_resource(&#10;  '$NAME$',&#10;  cmd='go build $BUILD_TARGET$',&#10;  serve_cmd='$SERVE_CMD$',&#10;  deps=['$DEP$']&#10;)$END$" description="Build and run a local go server" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;local-myserver&quot;" alwaysStopAt="true"/>
+        <variable name="BUILD_TARGET" expression="" defaultValue="&quot;./cmd/myserver&quot;" alwaysStopAt="true"/>
+        <variable name="SERVE_CMD" expression="" defaultValue="&quot;./myserver --port=8001&quot;" alwaysStopAt="true"/>
+        <variable name="DEP" expression="" defaultValue="&quot;cmd/myserver&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="lgs" value="local_resource(&#10;  '$NAME$',&#10;  cmd='go build $BUILD_TARGET$',&#10;  serve_cmd='$SERVE_CMD$',&#10;  deps=['$DEP$']&#10;)$END$" description="Build and run a local go server" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;local-myserver&quot;" alwaysStopAt="true"/>
+        <variable name="BUILD_TARGET" expression="" defaultValue="&quot;./cmd/myserver&quot;" alwaysStopAt="true"/>
+        <variable name="SERVE_CMD" expression="" defaultValue="&quot;./myserver --port=8001&quot;" alwaysStopAt="true"/>
+        <variable name="DEP" expression="" defaultValue="&quot;cmd/myserver&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="local_node_server" value="local_resource(&#10;  '$NAME$',&#10;  cmd='yarn install',&#10;  deps=['package.json', 'yarn.lock'],&#10;  serve_cmd='yarn start'&#10;)$END$" description="Install and run a local nodejs server" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;local-js-server&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="lns" value="local_resource(&#10;  '$NAME$',&#10;  cmd='yarn install',&#10;  deps=['package.json', 'yarn.lock'],&#10;  serve_cmd='yarn start'&#10;)$END$" description="Install and run a local nodejs server" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;local-js-server&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kube_logs" value="api_pod = '$POD$'&#10;local_resource('$NAME$', serve_cmd='kubectl logs -f -n $NAMESPACE$ {}'.format(api_pod))$END$" description="Show the K8s API server logs" toReformat="true" toShortenFQNames="false">
+        <variable name="POD" expression="" defaultValue="&quot;kube-apiserver-docker-desktop&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;kube-logs&quot;" alwaysStopAt="true"/>
+        <variable name="NAMESPACE" expression="" defaultValue="&quot;kube-system&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="klog" value="api_pod = '$POD$'&#10;local_resource('$NAME$', serve_cmd='kubectl logs -f -n $NAMESPACE$ {}'.format(api_pod))$END$" description="Show the K8s API server logs" toReformat="true" toShortenFQNames="false">
+        <variable name="POD" expression="" defaultValue="&quot;kube-apiserver-docker-desktop&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;kube-logs&quot;" alwaysStopAt="true"/>
+        <variable name="NAMESPACE" expression="" defaultValue="&quot;kube-system&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="tilt_down" value="if config.tilt_subcommand == 'down':&#10;  $END$" description="Handle tilt down" toReformat="true" toShortenFQNames="false">
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_custom_deploy" value="docker_build(&#10;  '$IMAGE$',&#10;  '$CONTEXT$',&#10;  live_update=[sync('$SYNC_FROM$', '$SYNC_TO$')]&#10;)&#10;k8s_custom_deploy(&#10;  '$NAME$',&#10;  apply_cmd='$APPLY_CMD$',&#10;  delete_cmd='$DELETE_CMD$',&#10;  image_deps=['$IMAGE$']&#10;)$END$" description="Build an image for an existing K8s resource" toReformat="true" toShortenFQNames="false">
+        <variable name="IMAGE" expression="" defaultValue="&quot;myappimage&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_FROM" expression="" defaultValue="&quot;./myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_TO" expression="" defaultValue="&quot;/app&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <variable name="APPLY_CMD" expression="" defaultValue="&quot;kubectl set image deployment/myapp *=$TILT_IMAGE_0&quot;" alwaysStopAt="true"/>
+        <variable name="DELETE_CMD" expression="" defaultValue="&quot;echo Myapp managed outside of Tilt&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kcd" value="docker_build(&#10;  '$IMAGE$',&#10;  '$CONTEXT$',&#10;  live_update=[sync('$SYNC_FROM$', '$SYNC_TO$')]&#10;)&#10;k8s_custom_deploy(&#10;  '$NAME$',&#10;  apply_cmd='$APPLY_CMD$',&#10;  delete_cmd='$DELETE_CMD$',&#10;  image_deps=['$IMAGE$']&#10;)$END$" description="Build an image for an existing K8s resource" toReformat="true" toShortenFQNames="false">
+        <variable name="IMAGE" expression="" defaultValue="&quot;myappimage&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_FROM" expression="" defaultValue="&quot;./myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_TO" expression="" defaultValue="&quot;/app&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <variable name="APPLY_CMD" expression="" defaultValue="&quot;kubectl set image deployment/myapp *=$TILT_IMAGE_0&quot;" alwaysStopAt="true"/>
+        <variable name="DELETE_CMD" expression="" defaultValue="&quot;echo Myapp managed outside of Tilt&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_app" value="load('ext://deployment', 'deployment_create')&#10;docker_build(&#10;  '$IMAGE$',&#10;  '$CONTEXT$',&#10;  live_update=[sync('$SYNC_FROM$', '$SYNC_TO$')]&#10;)&#10;deployment_create('$NAME$')$END$" description="Build and deploy an app to K8s" toReformat="true" toShortenFQNames="false">
+        <variable name="IMAGE" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;./myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_FROM" expression="" defaultValue="&quot;./myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_TO" expression="" defaultValue="&quot;/app&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="ka" value="load('ext://deployment', 'deployment_create')&#10;docker_build(&#10;  '$IMAGE$',&#10;  '$CONTEXT$',&#10;  live_update=[sync('$SYNC_FROM$', '$SYNC_TO$')]&#10;)&#10;deployment_create('$NAME$')$END$" description="Build and deploy an app to K8s" toReformat="true" toShortenFQNames="false">
+        <variable name="IMAGE" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <variable name="CONTEXT" expression="" defaultValue="&quot;./myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_FROM" expression="" defaultValue="&quot;./myapp&quot;" alwaysStopAt="true"/>
+        <variable name="SYNC_TO" expression="" defaultValue="&quot;/app&quot;" alwaysStopAt="true"/>
+        <variable name="NAME" expression="" defaultValue="&quot;myapp&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="make_trigger" value="local_resource(&#10;  '$NAME$',&#10;  cmd='make $TARGET$',&#10;  trigger_mode=TRIGGER_MODE_MANUAL,&#10;  auto_init=False,&#10;  labels=['$LABEL$'],&#10;)$END$" description="Trigger a Makefile task" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;mytask&quot;" alwaysStopAt="true"/>
+        <variable name="TARGET" expression="" defaultValue="&quot;mytask&quot;" alwaysStopAt="true"/>
+        <variable name="LABEL" expression="" defaultValue="&quot;makefile&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="mt" value="local_resource(&#10;  '$NAME$',&#10;  cmd='make $TARGET$',&#10;  trigger_mode=TRIGGER_MODE_MANUAL,&#10;  auto_init=False,&#10;  labels=['$LABEL$'],&#10;)$END$" description="Trigger a Makefile task" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;mytask&quot;" alwaysStopAt="true"/>
+        <variable name="TARGET" expression="" defaultValue="&quot;mytask&quot;" alwaysStopAt="true"/>
+        <variable name="LABEL" expression="" defaultValue="&quot;makefile&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="local_tiltfile" value="if os.path.exists('local.tiltfile'):&#10;  load_dynamic('local.tiltfile')$END$" description="Enable per-developer customizations" toReformat="true" toShortenFQNames="false">
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="ltf" value="if os.path.exists('local.tiltfile'):&#10;  load_dynamic('local.tiltfile')$END$" description="Enable per-developer customizations" toReformat="true" toShortenFQNames="false">
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="k8s_version" value="load(&quot;ext://min_k8s_version&quot;, &quot;min_k8s_version&quot;, &quot;max_k8s_version&quot;)&#10;min_k8s_version(&quot;$MIN_VERSION$&quot;)&#10;max_k8s_version(&quot;$MAX_VERSION$&quot;)$END$" description="Enforce a Kubernetes version range" toReformat="true" toShortenFQNames="false">
+        <variable name="MIN_VERSION" expression="" defaultValue="&quot;1.18.3&quot;" alwaysStopAt="true"/>
+        <variable name="MAX_VERSION" expression="" defaultValue="&quot;1.22.0&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="kv" value="load(&quot;ext://min_k8s_version&quot;, &quot;min_k8s_version&quot;, &quot;max_k8s_version&quot;)&#10;min_k8s_version(&quot;$MIN_VERSION$&quot;)&#10;max_k8s_version(&quot;$MAX_VERSION$&quot;)$END$" description="Enforce a Kubernetes version range" toReformat="true" toShortenFQNames="false">
+        <variable name="MIN_VERSION" expression="" defaultValue="&quot;1.18.3&quot;" alwaysStopAt="true"/>
+        <variable name="MAX_VERSION" expression="" defaultValue="&quot;1.22.0&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="tilt_version" value="version_settings(check_updates=True, constraint='&gt;=$VERSION$')$END$" description="Enforce a minimum Tilt version" toReformat="true" toShortenFQNames="false">
+        <variable name="VERSION" expression="" defaultValue="&quot;0.23.7&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="tv" value="version_settings(check_updates=True, constraint='&gt;=$VERSION$')$END$" description="Enforce a minimum Tilt version" toReformat="true" toShortenFQNames="false">
+        <variable name="VERSION" expression="" defaultValue="&quot;0.23.7&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="require_tool" value="def require_tool(tool, msg=None):&#10;    tool = shlex.quote(tool)&#10;    if not msg:&#10;        msg = '%s is required but was not found in PATH' % tool&#10;    local(&#10;        command='command -v %s &gt;/dev/null 2&gt;&amp;1 || { echo &gt;&amp;2 &quot;%s&quot;; exit 1; }' % (tool, msg),&#10;        command_bat=[&#10;            'powershell.exe',&#10;            '-Noninteractive',&#10;            '-Command',&#10;            '&amp; {{if (!(Get-Command %s -ErrorAction SilentlyContinue)) {{ Write-Error &quot;%s&quot;; exit 1 }}}}' % (tool, msg),&#10;        ],&#10;        quiet=True,&#10;    )&#10;require_tool(&quot;$TOOL$&quot;)$END$" description="Ensure a tool is installed locally" toReformat="true" toShortenFQNames="false">
+        <variable name="TOOL" expression="" defaultValue="&quot;helm&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="rt" value="def require_tool(tool, msg=None):&#10;    tool = shlex.quote(tool)&#10;    if not msg:&#10;        msg = '%s is required but was not found in PATH' % tool&#10;    local(&#10;        command='command -v %s &gt;/dev/null 2&gt;&amp;1 || { echo &gt;&amp;2 &quot;%s&quot;; exit 1; }' % (tool, msg),&#10;        command_bat=[&#10;            'powershell.exe',&#10;            '-Noninteractive',&#10;            '-Command',&#10;            '&amp; {{if (!(Get-Command %s -ErrorAction SilentlyContinue)) {{ Write-Error &quot;%s&quot;; exit 1 }}}}' % (tool, msg),&#10;        ],&#10;        quiet=True,&#10;    )&#10;require_tool(&quot;$TOOL$&quot;)$END$" description="Ensure a tool is installed locally" toReformat="true" toShortenFQNames="false">
+        <variable name="TOOL" expression="" defaultValue="&quot;helm&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="socat_tunnel" value="local_resource(&#10;  '$NAME$',&#10;  cmd='which socat || brew install socat',&#10;  serve_cmd='socat TCP-LISTEN:{port},reuseaddr,fork TCP:{remote}:{port}'.format(port=$PORT$, remote='$REMOTE$')&#10;)$END$" description="Create a socat tunnel" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;socat-tunnel&quot;" alwaysStopAt="true"/>
+        <variable name="PORT" expression="" defaultValue="&quot;3306&quot;" alwaysStopAt="true"/>
+        <variable name="REMOTE" expression="" defaultValue="&quot;remote-mysql&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="st" value="local_resource(&#10;  '$NAME$',&#10;  cmd='which socat || brew install socat',&#10;  serve_cmd='socat TCP-LISTEN:{port},reuseaddr,fork TCP:{remote}:{port}'.format(port=$PORT$, remote='$REMOTE$')&#10;)$END$" description="Create a socat tunnel" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;socat-tunnel&quot;" alwaysStopAt="true"/>
+        <variable name="PORT" expression="" defaultValue="&quot;3306&quot;" alwaysStopAt="true"/>
+        <variable name="REMOTE" expression="" defaultValue="&quot;remote-mysql&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="manual_control" value="k8s_resource('$NAME$', auto_init=False, trigger_mode=TRIGGER_MODE_MANUAL)$END$" description="Full manual control for resource" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;my-resource&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="mc" value="k8s_resource('$NAME$', auto_init=False, trigger_mode=TRIGGER_MODE_MANUAL)$END$" description="Full manual control for resource" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;my-resource&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="manual_ignore" value="k8s_resource('$NAME$', auto_init=True, trigger_mode=TRIGGER_MODE_MANUAL)$END$" description="Ignore file changes for resource" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;my-resource&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="mi" value="k8s_resource('$NAME$', auto_init=True, trigger_mode=TRIGGER_MODE_MANUAL)$END$" description="Ignore file changes for resource" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;my-resource&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="wait_for_change" value="local_resource('$NAME$', serve_cmd='$SERVE_CMD$', auto_init=False, trigger_mode=TRIGGER_MODE_AUTO, deps=['$DEP$'])$END$" description="Wait to launch resource until first file change" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;my-resource&quot;" alwaysStopAt="true"/>
+        <variable name="SERVE_CMD" expression="" defaultValue="&quot;./run.sh&quot;" alwaysStopAt="true"/>
+        <variable name="DEP" expression="" defaultValue="&quot;./my-resource&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+    <template name="wfc" value="local_resource('$NAME$', serve_cmd='$SERVE_CMD$', auto_init=False, trigger_mode=TRIGGER_MODE_AUTO, deps=['$DEP$'])$END$" description="Wait to launch resource until first file change" toReformat="true" toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;my-resource&quot;" alwaysStopAt="true"/>
+        <variable name="SERVE_CMD" expression="" defaultValue="&quot;./run.sh&quot;" alwaysStopAt="true"/>
+        <variable name="DEP" expression="" defaultValue="&quot;./my-resource&quot;" alwaysStopAt="true"/>
+        <context><option name="TILT" value="true"/></context>
+    </template>
+</templateSet>

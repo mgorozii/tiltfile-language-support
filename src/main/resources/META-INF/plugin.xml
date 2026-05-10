@@ -1,0 +1,45 @@
+<idea-plugin>
+    <id>com.mgorozii.tilt</id>
+    <name>Tiltfile Support</name>
+    <vendor email="devnull@example.com" url="https://tilt.dev">mgorozii</vendor>
+    <description><![CDATA[
+        Unofficial Tiltfile language support for JetBrains IDEs.<br/>
+        This is an unofficial plugin and is not affiliated with, endorsed by, or sponsored by Docker, Tilt, or the Tilt maintainers.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.redhat.devtools.lsp4ij</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Tilt" displayType="BALLOON"/>
+        <fileType name="Tiltfile"
+                  language="Tilt"
+                  extensions="tiltfile"
+                  fileNames="Tiltfile"
+                  implementationClass="com.mgorozii.TiltFileType"
+                  fieldName="INSTANCE"/>
+        <lang.parserDefinition language="Tilt" implementationClass="com.mgorozii.TiltParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="Tilt" implementationClass="com.mgorozii.TiltSyntaxHighlighterFactory"/>
+        <lang.commenter language="Tilt" implementationClass="com.mgorozii.TiltCommenter"/>
+        <lang.braceMatcher language="Tilt" implementationClass="com.mgorozii.TiltPairedBraceMatcher"/>
+        <lang.quoteHandler language="Tilt" implementationClass="com.mgorozii.TiltQuoteHandler"/>
+        <typedHandler implementation="com.mgorozii.TiltPathAutoPopupHandler"/>
+        <psi.referenceContributor language="Tilt" implementation="com.mgorozii.TiltReferenceContributor"/>
+        <completion.contributor language="Tilt" implementationClass="com.mgorozii.TiltCompletionContributor"/>
+        <defaultLiveTemplates file="/liveTemplates/Tilt.xml"/>
+        <liveTemplateContext contextId="TILT" implementation="com.mgorozii.TiltTemplateContext"/>
+        <projectService serviceImplementation="com.mgorozii.TiltHealthMonitorService"/>
+        <configurationType implementation="com.mgorozii.TiltConfigurationType"/>
+        <runConfigurationProducer implementation="com.mgorozii.TiltRunConfigurationProducer"/>
+        <runLineMarkerContributor language="Tilt" implementationClass="com.mgorozii.TiltRunLineMarkerContributor"/>
+        <postStartupActivity implementation="com.mgorozii.TiltProjectStartupActivity"/>
+        <execution.services.serviceViewContributor implementation="com.mgorozii.TiltServiceViewContributor"/>
+        <statusBarWidgetFactory implementation="com.mgorozii.TiltStatusBarWidgetFactory" id="TiltStatusWidget"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+        <server id="tiltLsp" name="Tilt Language Server" factoryClass="com.mgorozii.TiltLspServerFactory"/>
+        <languageMapping language="Tilt" serverId="tiltLsp" documentMatcher="com.mgorozii.TiltDocumentMatcher"/>
+    </extensions>
+
+</idea-plugin>

@@ -1,0 +1,27 @@
+[versions]
+junit-jupiter = "5.13.0"
+junit4 = "4.13.2"
+junit-vintage = "5.13.0"
+junit-platform = "1.13.0"
+mockito = "5.18.0"
+mockito-kotlin = "5.4.0"
+detekt = "1.23.8"
+ktlint-plugin = "14.2.0"
+ktlint-engine = "1.8.0"
+qodana = "2026.1.0"
+changelog = "2.3.0"
+
+[libraries]
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit-jupiter" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+junit-vintage = { module = "org.junit.vintage:junit-vintage-engine", version.ref = "junit-vintage" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito-kotlin" }
+
+[plugins]
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
+qodana = { id = "org.jetbrains.qodana", version.ref = "qodana" }
+changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
